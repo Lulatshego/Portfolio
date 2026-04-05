@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Table</title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            table {
+                width: 100%;
+                border: 1px solid black;
+                border-collapse: collapse;
+                margin-top: 20px;
+
+            }
+            th {
+                background-color: #3f4041;
+                color: white;
+                padding: 12px;
+            }
+            td {
+                padding: 12px;
+            }
+            tr:hover{
+                background-color: #D6EEEE;
+            }
+            tr {
+                height: 35px;
+
+            }
+            tr:nth-child(even){
+            background-color: rgb(213, 208, 208);
+            }
+
+            #searchInput {
+                width: 200px;
+                padding: 10px;
+                border-radius: 6px;
+                border: 1px solid black;
+                margin-bottom: 15px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h2 style="text-transform: uppercase; font-family: Arial, Helvetica, sans-serif;">Details</h2>
+
+        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search name...">
+
+        <table id="myTable">
+          <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Course</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Image</th>
+            <th>isActive</th>
+          </tr> 
+
+           <tr>
+            <td>1</td>
+            <td>john</td>
+            <td>22</td>
+            <td>Male</td>
+            <td>Infomation technology</td>
+            <td>john.smith@emil.com</td>
+            <td>Johannesburg</td>
+            <td>"images/student1.jpg"</td>
+            <td>true</td>
+           </tr>
+
+           <tr>
+            <td>2</td>
+            <td>Sarah Johnson</td>
+            <td>19</td>
+            <td>Female</td>
+            <td>Accounting</td>
+            <td>sarah.j@email.com</td>
+            <td>Pretoria</td>
+            <td>"images/student2.jpg"</td>
+            <td>true</td>
+           </tr>
+
+           <tr>
+            <td>3</td>
+            <td>Michael Brown</td>
+            <td>24</td>
+            <td>Male</td>
+            <td>Engineering</td>
+            <td>michael.b@email.com</td>
+            <td>Cape Town</td>
+            <td>"images/students3.jpg"</td>
+            <td>false</td>
+           </tr>
+
+           <tr>
+            <td>4</td>
+            <td>Lerato Mokoena</td>
+            <td>21</td>
+            <td>Female</td>
+            <td>Business Management</td>
+            <td>lerato@email.com</td>
+            <td>Soweto</td>
+            <td>"images/student4.jpg"</td>
+            <td>true</td>
+           </tr>
+
+           <tr>
+            <td>5</td>
+            <td>Thabo Nkosi</td>
+            <td>23</td>
+            <td>Male</td>
+            <td>Computer Science</td>
+            <td>thabo@email.com</td>
+            <td>Durban</td>
+            <td>"images/student5.jpg"</td>
+            <td>true</td>
+           </tr>
+
+
+        </table>
+
+        <script>
+            function searchTable() {
+              let input = document.getElementById("searchInput").value.toUpperCase();
+              let table = document.getElementById("myTable");
+              let tr = table.getElementsByTagName("tr");
+
+              console.log(tr.length)
+      for (let i = 1; i < tr.length; i++) {
+        console.log( tr[i].getElementsByTagName("td").length)
+
+        let td =  tr[i].getElementsByTagName("td")
+        for (let j=0; j<td.length;j++){
+            console.log(td[j]) 
+            if (td[j]) {
+      let textValue = td[j].textContent || td[j].innerText;
+
+
+      if (textValue.toUpperCase().indexOf(input) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }
+        }
+           let tdv = tr[i].getElementsByTagName("td")[0];
+           console.log(td)
+
+      
+  }  
+            }
+        </script>
+    </body>
+</html>

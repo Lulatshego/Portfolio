@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>MyProfile </title>
+        <style>
+            /* Smooth scrolling for the whole page */
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .menu-button{
+           min-width: 60px;
+           background-color: white;
+           color: black;
+           text-transform: uppercase;
+           padding: 10px;
+           border: none;
+           border-radius: 15px;
+        }
+        .menu-button:hover{
+            background-color:orange;
+        }
+        header{
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Download CV button */
+        .download-btn {
+            background-color: orange;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .download-btn:hover {
+            background-color: #e69500;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            background-color: whitesmoke;
+            border-radius: 5px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .projects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1 1 200px;
+            border-left: 4px solid #009688;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .project-card h4 {
+            color: #009688;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        .project-card p {
+            color: #757575;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .project-tag {
+            display: inline-block;
+            background-color: #e0f2f1;
+            color: #009688;
+            border-radius: 10px;
+            padding: 3px 10px;
+            font-size: 12px;
+            margin-top: 8px;
+            margin-right: 4px;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background-color: whitesmoke;
+            border-radius: 5px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #009688;
+        }
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .contact-form button {
+            background-color: #009688;
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .contact-form button:hover {
+            background-color: #00796b;
+        }
+        .form-success {
+            display: none;
+            background-color: #e0f2f1;
+            color: #009688;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #009688;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 22px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+        #backToTop:hover {
+            background-color: #00796b;
+        }
+        </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    </head>
+    <body style="background-color: lightgray;padding: 20px;font-family: Arial, Helvetica, sans-serif;color: #333;">
+
+        <header style="background-color: #009688;color: white;padding: 45px;margin-bottom: 5px; align-items: center;display: flex;justify-content: space-between;">
+            <span style="font-size: 20px; font-weight: bold; letter-spacing: 1px;">MP</span>
+            <nav>
+               <a href="#PROFILE" style="color:white; margin-right:15px; text-decoration: none;"><button class="menu-button">Home</button></a>
+               <a href="#EDUCATION" style="color:white; margin-right:15px; text-decoration:none;"><button class="menu-button">About</button></a>
+               <a href="#Projects" style="color:white; margin-right:15px; text-decoration:none;"><button class="menu-button">Projects</button></a>
+               <a href="#Contact" style="color:white; margin-right: 15px;text-decoration:none;"><button class="menu-button">Contact</button></a>
+               <a href="calculator.html" style="color:white; margin-right: 15px;text-decoration:none;"><button class="menu-button">&#128290; Calculator</button></a>
+               <a href="Table.html" style="color:white; margin-right: 15px;text-decoration:none;"><button class="menu-button">&#128203; Table</button></a>
+               <a href="#" onclick="window.print()" class="download-btn">&#128196; Download CV</a>
+            </nav>
+        </header>
+
+        <div style="max-width:1800px;display:flex ;gap: 15px;">
+        <div style="width: 30%;background-color: whitesmoke;margin: 5px;border-radius: 5px;">
+
+            <div>
+                <div style="padding: 20px;background-image: url('PICTURE.jpg');height: 300px;    background-position: center;background-size: 440px;">
+                    <h1 style="font-size: 28px;color: #009688;margin: 10px;margin-top: 287px;">MADIKANA PITSI</h1>
+                </div>
+            </div>
+            <div style="background-color: whitesmoke;padding: 20px;">
+                <p style="margin: 15px;display: flex;"><span>📍</span>4 D Liebenberg Street,Danville, Pretoria</p>
+                <p style="margin: 15px;display: flex;"><span>✉️</span>madikanapitsi69@gmaim.com</p>
+                <p style="margin: 15px;display: flex;"><span>📞</span>0822178946</p>
+                <hr>
+                <h3 style="color: #757575;font-size: 18px;"><span>🛠️</span>SKILLS</h3>
+
+                    <p >html</p>
+                     <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+                                     <div style="width:80%; height:100%; background-color:#009688;border-radius:5px ;text-align: center"><span style="color: white;">80%</span></div>
+                                    </div>
+                    <p>SQL</p>
+                    <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+                                     <div style="width:72%; height:100%; background-color:#009688;border-radius:5px ;text-align: center"><span style="color: white;">72%</span></div>
+                                    </div>
+                    <p >Javascript</p>
+                    <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+                                     <div style="width:60%; height:100%; background-color:#009688;border-radius:5px ;text-align: center"><span style="color: white;">60%</span></div>
+                                    </div>
+                    <p>C++</p>
+                    <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+                                     <div style="width:80%; height:100%; background-color:#009688;border-radius:5px ;text-align: center"><span style="color: white;">80%</span></div>
+                                    </div>
+
+                    <p>C#</p>
+                                  <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+                                     <div style="width:70%; height:100%; background-color:#009688 ;border-radius:5px ;text-align: center"><span style="color: white;">70%</span></div>
+                                    </div>
+                    <p >CSS</p>
+
+                    <div style="width:300px; height:15px; border:1px solid #f1f1f1;border-radius: 5px;">
+  <div style="width:75%; height:100%; background-color:#009688 ;border-radius:5px ;text-align: center"><span style="color: white;">75%</span></div>
+</div>
+
+
+
+                <h3 style="color: #757575;font-size: 18px;margin: 15px;">🗣️Languages</h3>
+                <ul>
+                    <li style="margin: 5px;padding: 5px;">English(speak,read and write)</li>
+
+                    <li style="margin: 5px;padding: 5px;">Sepedi(speak,read and write)</li>
+                </ul>
+
+            </div>
+
+        </div>
+        <div style="width: 70%;margin: 5px;border-radius: 5px;gap: 15px;">
+            <div style="background-color: whitesmoke;border-radius: 5px;padding: 30px;margin-bottom: 20px;" >
+               <h2 id="PROFILE"  style="font-size: 30px;color:#009688 ;font-family: Arial, Helvetica, sans-serif;border-bottom: 2px;padding-bottom: 10px;">👤PROFILE</h2>
+               <p style=" font-family: Arial, Helvetica, sans-serif;margin: 5px;line-height: 2.6;">A dedicated recent graduate in Mathematical Sciences with a major in Computer Science, passionate about building
+            practical software solutions. Skilled in problem-solving and eager to contribute to real-world projects while
+            continuously improving technical expertise.</p>
+               <hr>
+               <div  style="margin: 20px;">
+                <h2 id="EDUCATION" style="font-size: 30px;color:#009688 ;font-family: Arial, Helvetica, sans-serif;">📚EDUCATION</h2>
+                <ul>
+                    <li style="color: #757575;font-size: 20px;font-family: Arial, Helvetica, sans-serif;">BSC in computer science and statistics</li>
+                    <p style="color: #757575;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">📅 2021 - 2025</p>
+                    <p style="color: #757575;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Institution: University of Limpopo</p>
+
+                    <li  style="color: #757575;font-size: 20px;font-family: Arial, Helvetica, sans-serif;">National Senior Certificate(Grade12)</li>
+                    <p style="color: #757575;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">📅 2018 - 2020</p>
+                    <p style="color: #757575;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">School:M.E Makgato Sec</p>
+
+                </ul>
+               </div>
+
+               <hr>
+            </div>
+
+             <div style="background-color: whitesmoke;border-radius: 5px;padding: 30px;margin-bottom: 20px;" >
+                <h2 id="WorkExperience" style="font-size: 30px;color:#009688 ;font-family: Arial, Helvetica, sans-serif;">💼 Work Experience</h2>
+                <h3 style="font-size: 20px;margin: 5px;color: #757575;font-size: 20px;font-family: Arial, Helvetica, sans-serif;">Limpopo Varsity Hackathon organising team</h3>
+                <p  style="color: #757575;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">📅 Sept 2025</p>
+                <ul style="padding-left: 20px;line-height: 1.6;">
+                    <li style="margin-bottom: 8px;">Assisted in planning, coordinating, and executing a university-level hackathon event</li>
+                    <li style="margin-bottom: 8px;">Managed participant registration, scheduling, and on-site logistics</li>
+                    <li style="margin-bottom: 8px;">Supported communication between participants, mentors, judges, and organisers</li>
+                </ul>
+                <h2 id="References" style="font-size: 30px;font-family: Arial, Helvetica, sans-serif;color:#009688 ;border-bottom: 2px;padding-bottom: 10px;">📋References</h2>
+                <p>
+                    <ul style="line-height: 1.6;padding-left: 20px;">
+                        <li>Ms Manabile: 0765708187</li>
+                        <li>Ms Manabile: 0765708187</li>
+                    </ul>
+                </p>
+            </div>
+
+            <!-- NEW: Projects Section -->
+            <div class="projects-section" id="Projects">
+                <h2 style="font-size: 30px;color:#009688;font-family: Arial, Helvetica, sans-serif;">🚀 Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4>Portfolio Website</h4>
+                        <p>A personal CV/portfolio website built with HTML and CSS to showcase my skills, education, and experience.</p>
+                        <span class="project-tag">HTML</span>
+                        <span class="project-tag">CSS</span>
+                    </div>
+                    <div class="project-card">
+                        <h4>Database Project</h4>
+                        <p>Designed and implemented a relational database system using SQL for a university assignment.</p>
+                        <span class="project-tag">SQL</span>
+                        <span class="project-tag">Database</span>
+                    </div>
+                    <div class="project-card">
+                        <h4>Hackathon App</h4>
+                        <p>Contributed to a team project during the Limpopo Varsity Hackathon, focusing on logistics and coordination tools.</p>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Teamwork</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW: Contact Form Section -->
+            <div class="contact-section" id="Contact">
+                <h2 style="font-size: 30px;color:#009688;font-family: Arial, Helvetica, sans-serif;">📬 Contact Me</h2>
+                <p style="color:#757575; margin-top: 5px;">Fill in the form below and I will get back to you.</p>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <input type="text" id="fname" placeholder="Your Name" required />
+                    <input type="email" id="femail" placeholder="Your Email" required />
+                    <input type="text" id="fsubject" placeholder="Subject" />
+                    <textarea id="fmessage" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message &#9993;</button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    ✅ Thank you! Your message has been sent. I will get back to you soon.
+                </div>
+            </div>
+
+        </div>
+        </div>
+        <footer style="background-color: #009688;color: #fff;margin-top: 16px;text-align: center;padding: 16px;font-family: Arial, Helvetica, sans-serif;font-size: 15px;line-height: 1.6;">
+            <p>Find me on social media.</p>
+  <a href="https://www.linkedin.com/in/tshegofatso-pitsi-6129413a0/" target="_blank"><i class="fa-brands fa-linkedin" style="font-size: 25px;color:white;"></i></a>
+  <a href="https://x.com/" target="_blank"><i class="fab fa-twitter" style="font-size: 25px;color:white;"></i></a>
+  <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook" style="font-size: 25px;color:white;"></i></a>
+  <a href="https://www.instagram.com/?hl=en" target="_blank"><i class="fa-brands fa-instagram" style="font-size: 25px;color:white;"></i></a>
+        </footer>
+
+        <!-- Back to Top Button -->
+        <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8679;</button>
+
+        <script>
+            // Show/hide the back-to-top button based on scroll position
+            window.addEventListener('scroll', function () {
+                var btn = document.getElementById('backToTop');
+                btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+            });
+
+            // Handle contact form submission
+            function submitForm(event) {
+                event.preventDefault();
+                var form = event.target;
+                var success = document.getElementById('formSuccess');
+                form.style.display = 'none';
+                success.style.display = 'block';
+            }
+        </script>
+
+    </body>
+</html>
